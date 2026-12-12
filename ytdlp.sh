@@ -409,7 +409,7 @@ download_single_video() {
             archive_args=$(build_archive_args)
             local output_template
             output_template=$(build_output_template)
-            yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -f "$format_selector" \
+            yt-dlp -U --cookies-from-browser firefox -f "$format_selector" \
             -o "$save_path/$output_template" --print-to-file after_move:filepath "$downloaded_file" $sponsorblock_args "${DOWNLOAD_ARCHIVE_TRACK_ARGS[@]}" "$video_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             download_status=${PIPESTATUS[0]}
         elif [ "$download_type" == "Audio" ]; then
@@ -419,7 +419,7 @@ download_single_video() {
             archive_args=$(build_archive_args)
             local output_template
             output_template=$(build_output_template)
-            yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -x --audio-format m4a \
+            yt-dlp -U --cookies-from-browser firefox -x --audio-format m4a \
             -o "$save_path/$output_template" --print-to-file after_move:filepath "$downloaded_file" $sponsorblock_args "${DOWNLOAD_ARCHIVE_TRACK_ARGS[@]}" "$video_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             download_status=${PIPESTATUS[0]}
         else
@@ -427,7 +427,7 @@ download_single_video() {
             archive_args=$(build_archive_args)
             local output_template
             output_template=$(build_output_template)
-            yt-dlp --extractor-args "youtube:player_js_variant=tv" --write-thumbnail --skip-download --convert-thumbnails jpg \
+            yt-dlp --write-thumbnail --skip-download --convert-thumbnails jpg \
             -o "$save_path/$output_template" --print-to-file after_move:filepath "$downloaded_file" $archive_args "$video_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             download_status=${PIPESTATUS[0]}
         fi
@@ -517,7 +517,7 @@ download_playlist() {
             begin_download_archive "$archive_tracking_dir"
             local output_template
             output_template=$(build_output_template)
-            yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -f "$format_selector" \
+            yt-dlp -U --cookies-from-browser firefox -f "$format_selector" \
             -o "$save_path/$output_template" $sponsorblock_args "${DOWNLOAD_ARCHIVE_TRACK_ARGS[@]}" "$playlist_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             download_status=${PIPESTATUS[0]}
         elif [ "$download_type" == "Audio" ]; then
@@ -526,7 +526,7 @@ download_playlist() {
             begin_download_archive "$archive_tracking_dir"
             local output_template
             output_template=$(build_output_template)
-            yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -x --audio-format m4a \
+            yt-dlp -U --cookies-from-browser firefox -x --audio-format m4a \
             -o "$save_path/$output_template" $sponsorblock_args "${DOWNLOAD_ARCHIVE_TRACK_ARGS[@]}" "$playlist_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             download_status=${PIPESTATUS[0]}
         else
@@ -534,7 +534,7 @@ download_playlist() {
             archive_args=$(build_archive_args)
             local output_template
             output_template=$(build_output_template)
-            yt-dlp --extractor-args "youtube:player_js_variant=tv" --write-thumbnail --skip-download --convert-thumbnails jpg \
+            yt-dlp --write-thumbnail --skip-download --convert-thumbnails jpg \
             -o "$save_path/$output_template" $archive_args "$playlist_url" 2>&1 | stdbuf -oL tr '\r' '\n'
         fi
         if [ "$download_type" == "Thumbnail" ]; then
@@ -607,7 +607,7 @@ download_channel_videos() {
             begin_download_archive "$archive_tracking_dir"
             local output_template
             output_template=$(build_output_template)
-            yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -f "$format_selector" \
+            yt-dlp -U --cookies-from-browser firefox -f "$format_selector" \
             -o "$save_path/$output_template" $sponsorblock_args "${DOWNLOAD_ARCHIVE_TRACK_ARGS[@]}" "$channel_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             download_status=${PIPESTATUS[0]}
         elif [ "$download_type" == "Audio" ]; then
@@ -615,17 +615,17 @@ download_channel_videos() {
             begin_download_archive "$archive_tracking_dir"
             local output_template
             output_template=$(build_output_template)
-            yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -x --audio-format m4a \
+            yt-dlp -U --cookies-from-browser firefox -x --audio-format m4a \
             -o "$save_path/$output_template" $sponsorblock_args "${DOWNLOAD_ARCHIVE_TRACK_ARGS[@]}" "$channel_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             download_status=${PIPESTATUS[0]}
         else
             archive_args=$(build_archive_args)
             local output_template
             output_template=$(build_output_template)
-            yt-dlp --extractor-args "youtube:player_js_variant=tv" --write-thumbnail --skip-download --convert-thumbnails jpg \
+            yt-dlp --write-thumbnail --skip-download --convert-thumbnails jpg \
             -o "$save_path/$output_template" $archive_args "$channel_url" 2>&1 | stdbuf -oL tr '\r' '\n'
         fi
-        channel_name=$(yt-dlp --extractor-args "youtube:player_js_variant=tv" --print "%(channel)s" "$channel_url" 2>/dev/null | head -1)
+        channel_name=$(yt-dlp --print "%(channel)s" "$channel_url" 2>/dev/null | head -1)
         if [ "$download_type" == "Thumbnail" ]; then
             download_status=0
         else
@@ -759,12 +759,12 @@ download_from_txt() {
                 format_selector="bestvideo[height<=${height}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${height}][ext=mp4]/worst[ext=mp4]/worst"
                 local output_template
                 output_template=$(build_output_template)
-                yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -f "$format_selector" \
+                yt-dlp -U --cookies-from-browser firefox -f "$format_selector" \
                 -o "$save_path/$output_template" $sponsorblock_args "${DOWNLOAD_ARCHIVE_TRACK_ARGS[@]}" "$video_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             else
                 local output_template
                 output_template=$(build_output_template)
-                yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -x --audio-format m4a \
+                yt-dlp -U --cookies-from-browser firefox -x --audio-format m4a \
                 -o "$save_path/$output_template" $sponsorblock_args "${DOWNLOAD_ARCHIVE_TRACK_ARGS[@]}" "$video_url" 2>&1 | stdbuf -oL tr '\r' '\n'
             fi
             command_status=${PIPESTATUS[0]}
@@ -855,11 +855,11 @@ download_clip() {
                 esac
                 format_selector="bestvideo[height<=${height}][ext=mp4]+bestaudio[ext=m4a]/best[height<=${height}][ext=mp4]/best"
             fi
-            yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -f "$format_selector" \
+            yt-dlp -U --cookies-from-browser firefox -f "$format_selector" \
             -o "$save_path/$output_template" --print-to-file after_move:filepath "$downloaded_file" "$video_url" 2>&1 | stdbuf -oL tr '\r' '\n'
         else
             # Download audio as m4a
-            yt-dlp -U --extractor-args "youtube:player_js_variant=tv" --cookies-from-browser firefox -x --audio-format m4a \
+            yt-dlp -U --cookies-from-browser firefox -x --audio-format m4a \
             -o "$save_path/$output_template" --print-to-file after_move:filepath "$downloaded_file" "$video_url" 2>&1 | stdbuf -oL tr '\r' '\n'
         fi
         
